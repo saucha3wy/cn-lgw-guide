@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>老哥社区 · 值得回访的交流角落</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", "Noto Sans SC", sans-serif;
+            background: #faf8f5;
+            color: #2e2b28;
+            line-height: 1.8;
+            padding: 2rem 1.5rem;
+            max-width: 840px;
+            margin: 0 auto;
+        }
+
+        .hero {
+            margin-top: 2rem;
+            margin-bottom: 3.5rem;
+            text-align: center;
+            border-bottom: 1px solid #e0d9d0;
+            padding-bottom: 2.5rem;
+        }
+
+        .hero h1 {
+            font-weight: 400;
+            font-size: 2.2rem;
+            letter-spacing: 0.02em;
+            color: #3d352e;
+        }
+
+        .hero h1 span {
+            display: inline-block;
+            background: #efe6db;
+            padding: 0 0.4em;
+            border-radius: 4px;
+        }
+
+        .hero .sub {
+            font-size: 1rem;
+            color: #7a7066;
+            margin-top: 0.6rem;
+            max-width: 560px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .content-card {
+            background: #ffffff;
+            border-radius: 18px;
+            padding: 2.2rem 2rem;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.02), 0 1px 2px rgba(0,0,0,0.03);
+            margin-bottom: 2.8rem;
+        }
+
+        .intro p {
+            margin-bottom: 1.2rem;
+            font-size: 1.05rem;
+        }
+
+        .intro a {
+            color: #8b6f50;
+            text-decoration: none;
+            border-bottom: 1px solid #dacfc4;
+            transition: border-color 0.2s, color 0.2s;
+        }
+
+        .intro a:hover {
+            color: #5d4a37;
+            border-bottom-color: #5d4a37;
+        }
+
+        .highlight-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.8rem 2rem;
+            margin: 2.2rem 0 1.8rem;
+        }
+
+        .highlight-item {
+            flex: 1 1 200px;
+            min-width: 150px;
+        }
+
+        .highlight-item h3 {
+            font-weight: 500;
+            font-size: 1.15rem;
+            color: #4d413a;
+            margin-bottom: 0.3rem;
+            border-left: 4px solid #cbb7a4;
+            padding-left: 0.75rem;
+        }
+
+        .highlight-item p {
+            font-size: 0.98rem;
+            color: #5b5249;
+            padding-left: 1.15rem;
+        }
+
+        .note-block {
+            background: #f4efe9;
+            border-left: 6px solid #b7a08b;
+            padding: 1.3rem 1.6rem;
+            border-radius: 0 12px 12px 0;
+            margin: 2rem 0 1.5rem;
+            font-size: 0.98rem;
+            color: #3d352e;
+        }
+
+        .note-block strong {
+            font-weight: 600;
+            color: #2e2822;
+        }
+
+        .usage-list {
+            list-style: none;
+            margin: 1.2rem 0 0.8rem;
+        }
+
+        .usage-list li {
+            padding: 0.6rem 0 0.6rem 1.8rem;
+            position: relative;
+            font-size: 1rem;
+            border-bottom: 1px dashed #e7ded5;
+        }
+
+        .usage-list li:last-child {
+            border-bottom: none;
+        }
+
+        .usage-list li::before {
+            content: "·";
+            position: absolute;
+            left: 0.2rem;
+            color: #a48d78;
+            font-weight: 700;
+            font-size: 1.3rem;
+        }
+
+        .faq-mini {
+            margin-top: 2.2rem;
+            padding-top: 1.2rem;
+            border-top: 1px solid #e2d9cf;
+        }
+
+        .faq-mini details {
+            margin-bottom: 1rem;
+        }
+
+        .faq-mini summary {
+            font-weight: 500;
+            cursor: pointer;
+            color: #4d413a;
+            padding: 0.3rem 0;
+            list-style: none;
+            display: flex;
+            align-items: center;
+        }
+
+        .faq-mini summary::-webkit-details-marker {
+            display: none;
+        }
+
+        .faq-mini summary::before {
+            content: "▸";
+            margin-right: 0.6rem;
+            color: #b09882;
+            transition: transform 0.2s;
+        }
+
+        .faq-mini details[open] summary::before {
+            transform: rotate(90deg);
+        }
+
+        .faq-mini .answer {
+            padding: 0.6rem 1.2rem 0.8rem 1.8rem;
+            color: #5b5249;
+            font-size: 0.96rem;
+        }
+
+        .closing-note {
+            text-align: center;
+            margin: 3rem 0 2rem;
+            font-size: 0.95rem;
+            color: #7a7066;
+            border-top: 1px solid #e0d9d0;
+            padding-top: 2rem;
+        }
+
+        .closing-note a {
+            color: #8b6f50;
+            text-decoration: none;
+            border-bottom: 1px solid #dacfc4;
+        }
+
+        .closing-note a:hover {
+            color: #5d4a37;
+        }
+
+        @media (max-width: 540px) {
+            body {
+                padding: 1.2rem 1rem;
+            }
+            .hero h1 {
+                font-size: 1.7rem;
+            }
+            .content-card {
+                padding: 1.5rem 1.2rem;
+            }
+            .highlight-grid {
+                gap: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="hero">
+        <h1><span>老哥社区</span> · 再访如故</h1>
+        <div class="sub">一个始终温和、内容沉淀的讨论角落，适合在需要交流时回来看看。</div>
+    </div>
+
+    <div class="content-card intro">
+        <p>
+            有些网站去一次就够了，但有些地方你会不自觉地想起，隔一段时间又想回去翻翻、聊聊。
+            <a href="https://cn-lgw.com">老哥社区</a> 更像后者——它不追逐流量轮转，而是慢慢积累着值得反复阅读的讨论与分享。
+        </p>
+        <p>
+            如果你之前来过，可能会发现这里的节奏一直很稳：没有突然大变样的首页，也没有铺天盖地的弹窗。内容被认真讨论过，然后安静地留在那里。每次回来，总能找到一点新的收获，或是重读旧帖时产生新的共鸣。
+        </p>
+    </div>
+
+    <div class="content-card">
+        <h2 style="font-weight:400; font-size:1.5rem; color:#4d413a; margin-bottom:0.2rem;">▸ 几个值得留意的亮点</h2>
+        <div class="highlight-grid">
+            <div class="highlight-item">
+                <h3>话题延续</h3>
+                <p>不少讨论能持续数月，参与者会回来更新进展，不是一次性问答。</p>
+            </div>
+            <div class="highlight-item">
+                <h3>信息密度</h3>
+                <p>没有大量灌水或复制粘贴，每条回复都有基本的信息量。</p>
+            </div>
+            <div class="highlight-item">
+                <h3>界面干净</h3>
+                <p>阅读体验接近文档，把注意力留给内容本身。</p>
+            </div>
+        </div>
+
+        <div class="note-block">
+            <strong>💡 使用建议</strong> —— 不必每天刷，更适合在需要了解某个话题、或者想找同类交流时，把 <a href="https://cn-lgw.com">老哥社区</a> 当作一个可收藏的参考源。可以把它加入书签，隔一两周回来看看，节奏刚刚好。
+        </div>
+    </div>
+
+    <div class="content-card">
+        <h2 style="font-weight:400; font-size:1.5rem; color:#4d413a; margin-bottom:0.2rem;">▸ 什么场景下会想到回来</h2>
+        <ul class="usage-list">
+            <li>遇到一个具体问题，想看看有没有人讨论过类似情况</li>
+            <li>对某个领域有了新想法，想找能听懂的人聊聊</li>
+            <li>单纯想换个地方，读一点真实、不煽动的文字</li>
+            <li>收藏的讨论有了新回复，回来跟进一下后续</li>
+        </ul>
+        <p style="margin-top:0.8rem; color:#5b5249; font-size:0.98rem;">
+            这些场景不需要你一直在线，但当你需要时，<a href="https://cn-lgw.com">老哥社区</a> 就在那里。
+        </p>
+    </div>
+
+    <div class="content-card">
+        <h2 style="font-weight:400; font-size:1.5rem; color:#4d413a; margin-bottom:0.2rem;">▸ 访问说明 & 常见想法</h2>
+        <div class="faq-mini">
+            <details>
+                <summary>注册与浏览</summary>
+                <div class="answer">未注册用户也可以阅读公开内容。注册流程简单，不要求手机号或实名。如果你只是想浏览，完全不需要注册。</div>
+            </details>
+            <details>
+                <summary>内容更新频率</summary>
+                <div class="answer">社区由成员自发贡献，没有固定的发文排期。有时一天会有多个新话题，有时会安静几天——这符合长期讨论区的常态。</div>
+            </details>
+            <details>
+                <summary>为什么要收藏这个站</summary>
+                <div class="answer">因为有些网络角落会悄悄消失，而 <a href="https://cn-lgw.com">老哥社区</a> 已经稳定运行了一段时间。如果你觉得内容对胃口，收藏它相当于给自己留一个安静的信息通道。</div>
+            </details>
+        </div>
+    </div>
+
+    <div class="closing-note">
+        把 <a href="https://cn-lgw.com">老哥社区</a> 放进书签，或者记在备忘录里。<br>
+        不一定每天打开，但需要时总有一个地方。
+    </div>
+</body>
+</html>
